@@ -1,19 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
-  <component name="ProjectRootManager" version="2">
-    <output url="file://$PROJECT_DIR$/out" />
-  </component>
-  <component name="StoredSessionsInfoStore">
-    <option name="sessions">
-      <list>
-        <SessionInfoState>
-          <option name="id" value="20260825-013043-fbfb8161-7a8a-4a54-9e87-cf3a219d8b36" />
-          <option name="lastUpdateTimestamp" value="1787643043819" />
-          <option name="responseMode" value="Agent" />
-          <option name="title" value="New Agent Session" />
-          <option name="user" value="2330193@upt.edu.mx" />
-        </SessionInfoState>
-      </list>
-    </option>
-  </component>
+  <component name="ExternalStorageConfigurationManager" enabled="true" />
+  <component name="ProjectRootManager" version="2" languageLevel="JDK_21" project-jdk-name="zulu-21" project-jdk-type="JavaSDK" />
 </project>
