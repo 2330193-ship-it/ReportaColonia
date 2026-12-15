@@ -44,6 +44,7 @@ fun PantallaNuevoReporte(
     var descripcion by remember { mutableStateOf("") }
     var latitud by remember { mutableStateOf("20.0841") }
     var longitud by remember { mutableStateOf("-98.3699") }
+    var fotoBase64 by remember { mutableStateOf<String?>(null) }
     var enviando by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
 
@@ -106,6 +107,19 @@ fun PantallaNuevoReporte(
             singleLine = true,
             modifier = Modifier.fillMaxWidth()
         )
+        Spacer(Modifier.height(12.dp))
+        BotonUbicacion { lat, lon ->
+            latitud = lat.toString()
+            longitud = lon.toString()
+        }
+        Spacer(Modifier.height(16.dp))
+        Text("Foto del problema", style = MaterialTheme.typography.titleMedium)
+        Spacer(Modifier.height(8.dp))
+        BotonFoto { fotoBase64 = it }
+        if (fotoBase64 != null) {
+            Spacer(Modifier.height(8.dp))
+            Text("Foto lista para enviar.")
+        }
         if (error != null) {
             Spacer(Modifier.height(12.dp))
             Text(error!!, color = MaterialTheme.colorScheme.error)
@@ -130,7 +144,8 @@ fun PantallaNuevoReporte(
                                     descripcion = descripcion.trim().ifBlank { null },
                                     categoria_id = categoria.id,
                                     latitud = lat,
-                                    longitud = lon
+                                    longitud = lon,
+                                    foto_base64 = fotoBase64
                                 )
                             )
                             alCrear()
