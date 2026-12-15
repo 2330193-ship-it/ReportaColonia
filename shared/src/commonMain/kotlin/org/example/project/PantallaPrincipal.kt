@@ -88,6 +88,7 @@ fun PantallaPrincipal(sesion: LoginResponse, alCerrarSesion: () -> Unit) {
     var cargando by remember { mutableStateOf(true) }
     var error by remember { mutableStateOf<String?>(null) }
     val esMunicipal = sesion.usuario.rol == "municipal"
+    var mostrarFormulario by remember { mutableStateOf(false) }
 
     fun recargar() {
         cargando = true
@@ -111,6 +112,17 @@ fun PantallaPrincipal(sesion: LoginResponse, alCerrarSesion: () -> Unit) {
     }
 
     LaunchedEffect(Unit) { recargar() }
+    if (mostrarFormulario) {
+        PantallaNuevoReporte(
+            sesion = sesion,
+            alCancelar = { mostrarFormulario = false },
+            alCrear = {
+                mostrarFormulario = false
+                recargar()
+            }
+        )
+        return
+    }
 
     Column(modifier = Modifier.fillMaxSize().padding(16.dp)) {
         Row(
@@ -141,6 +153,13 @@ fun PantallaPrincipal(sesion: LoginResponse, alCerrarSesion: () -> Unit) {
                 style = MaterialTheme.typography.titleMedium
             )
             TextButton(onClick = { recargar() }) { Text("Actualizar") }
+            if (!esMunicipal) {
+                Button(
+                    onClick = { mostrarFormulario = true },
+                    modifier = Modifier.fillMaxWidth()
+                ) { Text("Nuevo reporte") }
+                Spacer(Modifier.height(8.dp))
+            }
         }
         if (cargando) {
             Box(
